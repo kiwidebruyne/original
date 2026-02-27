@@ -1,0 +1,39 @@
+minimum_pre_commit_version: "4.5.0"
+
+repos:
+  - repo: local
+    hooks:
+      - id: validate-frontmatter
+        name: Validate YAML frontmatter
+        entry: python3 hooks/validate_frontmatter.py
+        language: python
+        types: [markdown]
+        additional_dependencies: [python-frontmatter]
+
+      - id: check-wikilinks
+        name: Check wikilink resolution
+        entry: python3 hooks/check_wikilinks.py
+        language: python
+        pass_filenames: false
+        always_run: true
+        additional_dependencies: [python-frontmatter]
+
+      - id: check-naming
+        name: Check file naming conventions
+        entry: python3 hooks/check_naming.py
+        language: python
+        types: [markdown]
+
+      - id: check-bilingual
+        name: Warn on missing bilingual pairs
+        entry: python3 hooks/check_bilingual.py
+        language: python
+        pass_filenames: false
+        always_run: true
+        verbose: true
+
+  - repo: https://github.com/igorshubovych/markdownlint-cli
+    rev: v0.44.0
+    hooks:
+      - id: markdownlint
+        args: [--config, .markdownlint.jsonc]

@@ -1,0 +1,10 @@
+{
+  // Allow long lines (common in markdown prose)
+  "MD013": false,
+  // Allow inline HTML
+  "MD033": false,
+  // Allow files not to start with an H1 (frontmatter files)
+  "MD041": false,
+  // Don't treat front-matter title as H1
+  "MD025": { "front_matter_title": "" }
+}
