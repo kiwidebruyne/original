@@ -12,7 +12,7 @@ Immutable personal thought archive, Obsidian vault and GitHub repo.
 
 ## Directory Structure
 
-```
+```text
 original/
 ├── thoughts/        # Personal thoughts, organized by YYYY/MM/
 ├── issues/          # Questions and problems (flat)

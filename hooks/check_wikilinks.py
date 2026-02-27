@@ -21,6 +21,13 @@ def iter_markdown_files(root: Path) -> list[Path]:
     for path in root.rglob("*.md"):
         if "templates" in path.parts:
             continue
+        # Skip legacy files, .github/ dir, and root-level files (README, etc.)
+        if "legacy" in path.parts or ".github" in path.parts:
+            continue
+        # Only scan files under thoughts/ or issues/
+        content_dirs = {"thoughts", "issues"}
+        if not (content_dirs & set(path.parts)):
+            continue
         files.append(path)
     return files
 

@@ -3,6 +3,7 @@
 This PR archives a conversation between the user and an AI agent (Telegram bot).
 
 **Conventions:**
+
 - Each commit in this PR represents one exchange (user message → bot response)
 - The bot may NOT push directly to `main`
 - All thoughts created during this conversation are committed to `main` separately

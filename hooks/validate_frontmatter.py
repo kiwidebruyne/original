@@ -104,6 +104,18 @@ def _is_template_path(path: str) -> bool:
     return "templates" in parts[:-1]
 
 
+def _is_legacy_path(path: str) -> bool:
+    """Return True when the path refers to a file under a `legacy/` directory."""
+    parts = path.replace("\\", "/").split("/")
+    return "legacy" in parts[:-1]
+
+
+def _is_content_path(path: str) -> bool:
+    """Return True when path is under thoughts/, issues/, or templates/ (i.e. a content file)."""
+    parts = path.replace("\\", "/").split("/")
+    return bool({"thoughts", "issues", "templates"} & set(parts[:-1]))
+
+
 def main(argv: list[str]) -> int:
     if not argv:
         print(
@@ -120,6 +132,14 @@ def main(argv: list[str]) -> int:
 
         if _is_template_path(path):
             # Templates are excluded from validation
+            continue
+
+        if _is_legacy_path(path):
+            # Legacy files predate the convention — skip silently
+            continue
+
+        if not _is_content_path(path):
+            # Only validate files under thoughts/ or issues/ — skip README, .github/, etc.
             continue
 
         errors = validate_file(path)

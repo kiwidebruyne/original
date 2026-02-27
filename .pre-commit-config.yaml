@@ -37,3 +37,5 @@ repos:
     hooks:
       - id: markdownlint
         args: [--config, .markdownlint.jsonc]
+        exclude: ^legacy/
+        args: [--config, .markdownlint.jsonc]

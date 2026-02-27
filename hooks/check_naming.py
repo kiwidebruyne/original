@@ -24,13 +24,17 @@ THOUGHTS_RE = re.compile(
     r"^thoughts/\d{4}/(0[1-9]|1[0-2])/[a-z0-9]+(-[a-z0-9]+)*(\.ko)?\.md$"
 )
 ISSUES_RE = re.compile(r"^issues/[a-z0-9]+(-[a-z0-9]+)*(\.ko)?\.md$")
-SKIP_PREFIXES = ("templates/", "legacy/")
+SKIP_PREFIXES = ("templates/", "legacy/", ".github/")
 
 
 def validate(path: str) -> bool:
     """Return True if path is valid or should be skipped, False if invalid."""
     # Only process markdown files
     if not path.endswith(".md"):
+        return True
+
+    # Skip root-level files (e.g. README.md) — they don't live under thoughts/ or issues/
+    if "/" not in path:
         return True
 
     # Skip exempt directories
